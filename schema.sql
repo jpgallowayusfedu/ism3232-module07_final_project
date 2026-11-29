@@ -1,4 +1,3 @@
-
 -- schema.sql
 -- Jade Tours: personalized travel planning
 
