@@ -131,3 +131,20 @@ def reject_request(db_file, number):
 def all_packages(db_file):
     """Return all packages in the database."""
     return query_all(db_file, "SELECT * FROM packages ORDER BY package_id")
+
+
+def status_report(db_file):
+    """Count the number of travel packages available for each season."""
+    sql = (
+        "SELECT season, COUNT(*) AS package_count "
+        "FROM packages "
+        "GROUP BY season "
+        "ORDER BY season "
+    )
+    return query_all(db_file, sql)
+
+
+def update_package_price(db_file, package_id, price):
+    """Update the price of one travel package."""
+    sql = "UPDATE packages SET price = ? WHERE package_id = ?"
+    change(db_file, sql, (price, package_id))

@@ -2,6 +2,14 @@
 # Author: Jaden Galloway
 
 import json
+import re
+
+HANDOFF_WORDS = [
+    "payment",
+    "credit card",
+    "debit card",
+    "card number",
+]
 
 
 class SupportChatbot:
@@ -17,6 +25,20 @@ class SupportChatbot:
 
     def respond(self, user_message):
         """Process a customer message and return the assistant's response."""
+        if self.needs_human(user_message):
+            reply = (
+                "Payment questions and payment card information must be "
+                "handled by a human employee. Please contact Jade Tours "
+                "staff. Do not send payment card details in this chat."
+            )
+            self.history.append(
+                {
+                    "role": "assistant",
+                    "content": reply,
+                }
+            )
+            return reply
+
         self.history.append(
             {
                 "role": "user",
@@ -63,4 +85,12 @@ class SupportChatbot:
             tool_name,
             arguments,
             self.history,
+        )
+
+    def needs_human(self, text):
+        """Check whether a message needs human assistance."""
+        lowered = text.lower()
+
+        return any(
+            re.search(rf"\b{re.escape(word)}\b", lowered) for word in HANDOFF_WORDS
         )

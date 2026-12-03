@@ -9,6 +9,8 @@ from database import (
     find_package,
     find_request,
     reject_request,
+    status_report,
+    update_package_price,
     waiting_requests,
 )
 
@@ -128,3 +130,51 @@ def test_all_packages_returns_package_dictionaries(tmp_path):
     assert len(packages) == 5
     assert all(isinstance(package, dict) for package in packages)
     assert packages[0]["package_id"] == "P001"
+
+
+def test_status_report_counts_packages(tmp_path):
+    """The report counts packages correctly by season."""
+    db_file = make_db(tmp_path)
+
+    report = status_report(db_file)
+    packages = all_packages(db_file)
+
+    counts = {}
+
+    for package in packages:
+        season = package["season"]
+        counts[season] = counts.get(season, 0) + 1
+
+    expected = [
+        {"season": season, "package_count": counts[season]} for season in sorted(counts)
+    ]
+
+    assert report == expected
+
+
+def test_update_package_price(tmp_path):
+    """Updating a package changes its price."""
+    db_file = make_db(tmp_path)
+
+    original = find_package(db_file, "P001")
+    new_price = original["price"] + 100
+
+    update_package_price(db_file, "P001", new_price)
+
+    updated = find_package(db_file, "P001")
+
+    assert updated["price"] == new_price
+
+
+def test_update_package_price_leaves_other_packages_unchanged(tmp_path):
+    """Updating one package does not change another package."""
+    db_file = make_db(tmp_path)
+
+    other_package = find_package(db_file, "P002")
+    original_price = other_package["price"]
+
+    update_package_price(db_file, "P001", 9999.00)
+
+    unchanged = find_package(db_file, "P002")
+
+    assert unchanged["price"] == original_price
