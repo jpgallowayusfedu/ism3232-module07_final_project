@@ -28,7 +28,7 @@ class SupportChatbot:
         if self.needs_human(user_message):
             reply = (
                 "Payment questions and payment card information must be "
-                "handled by a human employee. Please contact Jade Tours "
+                "handled by a human agent. Please contact Jade Tours "
                 "staff. Do not send payment card details in this chat."
             )
             self.history.append(
@@ -81,11 +81,22 @@ class SupportChatbot:
         if not isinstance(arguments, dict):
             return "The tool request contained invalid arguments."
 
-        return self.tools.run(
+        tool_result = self.tools.run(
             tool_name,
             arguments,
             self.history,
         )
+
+        self.history.append(
+            {
+                "role": "tool",
+                "tool_name": tool_name,
+                "arguments": arguments,
+                "content": tool_result,
+            }
+        )
+
+        return tool_result
 
     def needs_human(self, text):
         """Check whether a message needs human assistance."""

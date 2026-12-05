@@ -148,3 +148,16 @@ def update_package_price(db_file, package_id, price):
     """Update the price of one travel package."""
     sql = "UPDATE packages SET price = ? WHERE package_id = ?"
     change(db_file, sql, (price, package_id))
+
+
+def reset_database(db_file):
+    """Delete all Jade Tours tables and recreate the sample database."""
+    conn = sqlite3.connect(db_file)
+    conn.execute("DROP TABLE IF EXISTS change_requests")
+    conn.execute("DROP TABLE IF EXISTS packages")
+    conn.execute("DROP TABLE IF EXISTS destinations")
+
+    conn.commit()
+    conn.close()
+
+    create_tables(db_file)

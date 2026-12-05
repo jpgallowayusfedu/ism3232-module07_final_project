@@ -130,6 +130,9 @@ class JadeToursTools:
             if package_id == "":
                 return "The package ID is missing. Ask the customer for it."
 
+            if not self.valid_package_id(package_id):
+                return "Invalid package ID. Please provide a valid package ID."
+
             if not self.customer_said(history, package_id):
                 return "The customer has not provided that package ID. Ask them for it."
 
@@ -141,6 +144,9 @@ class JadeToursTools:
 
             if package_id == "" or new_value == "":
                 return "The package ID and requested change are both needed."
+
+            if not self.valid_package_id(package_id):
+                return "Invalid package ID. Please provide a valid package ID."
 
             if not self.customer_said(history, package_id):
                 return "The customer has not provided that package ID. Ask them for it."
@@ -196,3 +202,7 @@ class JadeToursTools:
                         return True
 
         return False
+
+    def valid_package_id(self, package_id):
+        """Check whether a package ID follows the expected format."""
+        return re.fullmatch(r"P\d{3}", package_id) is not None
