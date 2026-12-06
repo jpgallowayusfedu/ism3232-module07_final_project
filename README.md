@@ -1,6 +1,6 @@
 # Jade Tours Support Agent
 
-[![Demo video](https://img.youtube.com/vi/VIDEO_ID/0.jpg)](https://www.youtube.com/watch?v=VIDEO_ID)
+[![Demo video](https://youtu.be/OlPHNlR3jLY)]
 
 ## What it does
 
@@ -176,6 +176,6 @@ These limitations help define what the chatbot can safely handle and when custom
 
 ## AI use
 
-ChatGPT was used as a development assistant during this project. It helped troubleshoot Python errors my eye did not notice, and give ideas on how to better my project during the development phase.
+ChatGPT was used as a development assistant during this project. It helped create the database that the Jade Tours agent pulls information from, troubleshoot Python errors my eye did not notice, and give ideas on how to better my project during the development phase.
 
 Parts of the project code was reviewed during development. The final application uses the Python code, database tools, and local Ollama model configured in the project.
